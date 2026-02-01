@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة الرقمية | نسخة البرمجيات المتقدمة</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #3a7bd5;
+            --dark-blue: #0f172a;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --glass: rgba(15, 23, 42, 0.9);
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            font-family: 'Cairo', sans-serif;
+            background: #000 url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000') center/cover no-repeat fixed;
+            overflow: hidden; color: white;
+        }
+
+        /* شاشة التحميل */
+        #os-loader { position: fixed; inset: 0; background: #0f172a; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        /* سطح المكتب */
+        #desktop { height: calc(100% - 65px); padding: 30px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 20px; align-content: flex-start; }
+
+        .icon-item {
+            display: flex; flex-direction: column; align-items: center; cursor: pointer;
+            transition: 0.3s; padding: 15px; border-radius: 15px; width: 110px;
+        }
+        .icon-item:hover { background: rgba(255, 255, 255, 0.15); transform: scale(1.05); }
+        .icon-item i { font-size: 55px; margin-bottom: 10px; filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5)); }
+        .icon-item span { font-size: 0.85rem; font-weight: bold; text-align: center; text-shadow: 1px 1px 3px black; }
+
+        /* النوافذ */
+        .app-window {
+            position: absolute; top: 5%; left: 5%; width: 90%; height: 85%;
+            background: #f8fafc; border-radius: 20px; color: #1e293b;
+            display: none; flex-direction: column; overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); z-index: 1000;
+        }
+
+        .win-toolbar { background: #e2e8f0; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #cbd5e1; }
+        .win-dot { width: 15px; height: 15px; border-radius: 50%; cursor: pointer; background: #ff5f56; }
+
+        .win-content { padding: 30px; overflow-y: auto; flex: 1; }
+
+        /* تنسيق المحتوى */
+        .section-title { color: var(--secondary); border-right: 6px solid var(--primary); padding-right: 15px; margin: 30px 0 15px 0; }
+        .example-box { background: #f1f5f9; border: 2px dashed var(--secondary); padding: 20px; border-radius: 15px; margin-top: 20px; }
+        .code-block { background: #1e293b; color: #f8fafc; padding: 15px; border-radius: 10px; font-family: monospace; direction: ltr; text-align: left; overflow-x: auto; }
+        
+        .btn-action { background: var(--secondary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-family: 'Cairo'; margin-top: 10px; }
+        .btn-action:hover { background: var(--primary); }
+
+        /* شريط المهام */
+        #taskbar { position: fixed; bottom: 0; width: 100%; height: 60px; background: var(--glass); backdrop-filter: blur(15px); display: flex; align-items: center; padding: 0 20px; z-index: 4500; border-top: 1px solid rgba(255,255,255,0.1); }
+        .start-btn { font-weight: 900; color: var(--primary); cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="os-loader">
+        <i class="fas fa-cog fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
+        <p>جاري تشغيل النظام التعليمي...</p>
+    </div>
+
+    <div id="desktop">
+        <div class="icon-item" onclick="openWin('hardware')">
+            <i class="fas fa-microchip" style="color: #60a5fa;"></i>
+            <span>العتاد والبرامج</span>
+        </div>
+        <div class="icon-item" onclick="openWin('algorithms')">
+            <i class="fas fa-terminal" style="color: #fbbf24;"></i>
+            <span>الخوارزميات</span>
+        </div>
+        <div class="icon-item" onclick="openWin('flowcharts')">
+            <i class="fas fa-project-diagram" style="color: #34d399;"></i>
+            <span>المخططات</span>
+        </div>
+    </div>
+
+    <div id="hardware" class="app-window">
+        <div class="win-toolbar">
+            <span><i class="fas fa-server"></i> مستكشف النظام</span>
+            <div class="win-dot" onclick="closeWin('hardware')"></div>
+        </div>
+        <div class="win-content">
+            <h2 class="section-title">المكونات المادية والبرمجية</h2>
+            <p>يتكون الحاسوب من <b>Hardware</b> (مثل المعالج والذاكرة) و <b>Software</b> (مثل نظام التشغيل).</p>
+            
+            [attachment_0](attachment)
+            <img src="https://images.unsplash.com/photo-1544244015-0cd4b3ffc6b0?q=80&w=1000" style="width:100%; border-radius:15px; margin:15px 0;">
+
+            <div class="example-box">
+                <h4 style="margin-top:0;"><i class="fas fa-lightbulb"></i> مثال توضيحي:</h4>
+                <p>تخيل الحاسوب كجسم الإنسان: <b>العتاد</b> هو الجسد والأعضاء، بينما <b>البرمجيات</b> هي الروح والأفكار التي تحرك هذا الجسد.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="algorithms" class="app-window">
+        <div class="win-toolbar">
+            <span><i class="fas fa-code"></i> بيئة التطوير</span>
+            <div class="win-dot" onclick="closeWin('algorithms')"></div>
+        </div>
+        <div class="win-content">
+            <h2 class="section-title">تعريف وهيكل الخوارزمية</h2>
+            <p>الخوارزمية هي خطوات منطقية تبدأ برأس الخوارزمية، ثم التصريحات، ثم الجسم التنفيذي.</p>
+
+            <div class="example-box" style="border-color: #fbbf24; background: #fffbeb;">
+                <h3 style="color: #b45309;"><i class="fas fa-pizza-slice"></i> مثال تطبيقي: خوارزمية شراء بيتزا</h3>
+                <p><b>المشكلة:</b> حساب الباقي لشراء بيتزا سعرها 20 دج، مع التأكد من كفاية المبلغ.</p>
+                
+                <div class="code-block">
+                    ALGORITHM Pizza_Shop<br>
+                    VAR<br>
+                    &nbsp;&nbsp;prix_pizza : Real (20);<br>
+                    &nbsp;&nbsp;montant_client : Real;<br>
+                    &nbsp;&nbsp;reste : Real;<br>
+                    BEGIN<br>
+                    &nbsp;&nbsp;Ecrire("أدخل المبلغ الذي تملكه:");<br>
+                    &nbsp;&nbsp;Lire(montant_client);<br>
+                    <br>
+                    &nbsp;&nbsp;IF (montant_client < 20) THEN<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Ecrire("عذراً، المبلغ غير كافي لشراء البيتزا!");<br>
+                    &nbsp;&nbsp;ELSE<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;reste <- montant_client - 20;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Ecrire("تم الشراء بنجاح! الباقي هو: ", reste);<br>
+                    &nbsp;&nbsp;END_IF<br>
+                    END.
+                </div>
+
+                <div style="margin-top:15px; padding:15px; background:white; border-radius:10px;">
+                    <strong>جرب الخوارزمية الآن:</strong><br>
+                    <input type="number" id="pizza-input" placeholder="أدخل مبلغك هنا..." style="padding:8px; border-radius:5px; border:1px solid #ccc; margin-top:5px;">
+                    <button class="btn-action" onclick="runPizzaAlgo()">تشغيل الخوارزمية</button>
+                    <p id="pizza-result" style="font-weight:bold; margin-top:10px;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="flowcharts" class="app-window">
+        <div class="win-toolbar">
+            <span><i class="fas fa-draw-polygon"></i> المصمم الهندسي</span>
+            <div class="win-dot" onclick="closeWin('flowcharts')"></div>
+        </div>
+        <div class="win-content">
+            <h2 class="section-title">المخطط الانسيابي لخوارزمية البيتزا</h2>
+            <p>إليك كيف نعبر عن مثال البيتزا السابق بالرسم الهندسي:</p>
+            
+            
+            <div style="text-align: center; background: white; padding: 20px; border-radius: 15px;">
+                <img src="https://i.ibb.co/tBSf6Kj/flowchart.png" style="max-height: 400px; opacity: 0.7;">
+                <p style="color: #64748b; font-size: 0.8rem;">(صورة تعبيرية لأشكال المخطط: بيضاوي للبداية، متوازي للإدخال، معين للشرط)</p>
+            </div>
+
+            <div class="example-box">
+                <h4><i class="fas fa-info-circle"></i> شرح المسار:</h4>
+                <ul>
+                    <li><b>البداية:</b> شكل بيضاوي.</li>
+                    <li><b>الإدخال:</b> "أدخل المبلغ" في متوازي أضلاع.</li>
+                    <li><b>القرار:</b> "هل المبلغ < 20؟" في شكل معين.</li>
+                    <li><b>العملية:</b> "حساب الباقي" في مستطيل.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="taskbar">
+        <div class="start-btn" onclick="location.reload()"><i class="fas fa-rocket"></i> نظام المبرمج المحترف</div>
+        <div id="clock" style="margin-right: auto;"></div>
+    </div>
+
+    <script>
+        // دالة خوارزمية البيتزا
+        function runPizzaAlgo() {
+            const input = document.getElementById('pizza-input').value;
+            const result = document.getElementById('pizza-result');
+            const amount = parseFloat(input);
+
+            if (isNaN(amount)) {
+                result.style.color = "orange";
+                result.innerText = "⚠️ من فضلك أدخل رقماً صحيحاً.";
+                return;
+            }
+
+            if (amount < 20) {
+                result.style.color = "red";
+                result.innerText = "❌ المبلغ غير كافي! (تحتاج 20 دج على الأقل).";
+            } else {
+                const reste = amount - 20;
+                result.style.color = "green";
+                result.innerText = "✅ تم الشراء! الباقي هو: " + reste + " دج.";
+            }
+        }
+
+        // دوال التحكم بالنظام
+        function openWin(id) {
+            const w = document.getElementById(id);
+            w.style.display = 'flex';
+            w.classList.add('animate__animated', 'animate__zoomIn');
+        }
+
+        function closeWin(id) {
+            const w = document.getElementById(id);
+            w.classList.replace('animate__zoomIn', 'animate__fadeOut');
+            setTimeout(() => { w.style.display = 'none'; w.classList.remove('animate__fadeOut'); }, 400);
+        }
+
+        window.onload = () => {
+            setTimeout(() => document.getElementById('os-loader').style.display = 'none', 1500);
+            setInterval(() => { document.getElementById('clock').innerText = new Date().toLocaleTimeString('ar-DZ'); }, 1000);
+        };
+    </script>
+</body>
+</html>
